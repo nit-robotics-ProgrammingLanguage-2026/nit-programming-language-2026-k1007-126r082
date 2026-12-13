@@ -1,22 +1,51 @@
+
 #include <stdio.h>
 
 typedef struct {
     int id;
     int score;
-} Record;
+} Student;
 
 int main(void)
 {
-    int n;
-    Record arr[20];
-    if (scanf("%d", &n) != 1) return 0;
+    Student students[20];
+    int count;
 
-    for (int i = 0; i < n; i++)
+    if (scanf("%d", &count) != 1 || count < 1 || count > 20)
+        return 0;
+
+    for (int i = 0; i < count; i++)
     {
-        scanf("%d %d", &arr[i].id, &arr[i].score);
+        if (scanf("%d %d", &students[i].id, &students[i].score) != 2)
+            return 0;
     }
 
-    /* TODO: score 降順、同点時は id 昇順で並べ替えて id:score を出力 */
+    for (int i = 0; i < count - 1; i++)
+    {
+        int best = i;
+
+        for (int j = i + 1; j < count; j++)
+        {
+            if (students[j].score > students[best].score ||
+                (students[j].score == students[best].score &&
+                 students[j].id < students[best].id))
+            {
+                best = j;
+            }
+        }
+
+        if (best != i)
+        {
+            Student temp = students[i];
+            students[i] = students[best];
+            students[best] = temp;
+        }
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        printf("%d:%d\n", students[i].id, students[i].score);
+    }
 
     return 0;
 }
